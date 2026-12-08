@@ -31,3 +31,7 @@ npm test
 ## Hinweis
 
 Alle firmenspezifischen Angaben (Serveradressen, Werke, Organisationsdaten) wurden durch Platzhalter ersetzt, z. B. `sap.example.com`, Werk `1000`/`2000`. Für den Einsatz müssen sie an das eigene SAP-System angepasst werden.
+
+## Entstehung
+
+Entwickelt von Februar bis April 2026 im Stammdatenmanagement und dort produktiv eingesetzt. Für diese Veröffentlichung im Dezember 2026 habe ich die Firmendaten durch Beispielwerte ersetzt, deshalb beginnt der Verlauf hier neu.
