@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "SAP Wizard – Overlay Frame",
+  "version": "5.0",
+  "description": "Schritt-für-Schritt Wizard für SAP Material anlegen",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "webNavigation",
+    "tabs",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "https://sap.example.com/*",
+    "https://api.anthropic.com/*",
+    "https://workflows.example.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Toggle SAP Wizard",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "GP_Feldauspraegungen.html"
+      ],
+      "matches": [
+        "https://sap.example.com/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://sap.example.com/*"
+      ],
+      "js": [
+        "sap-wizard-errors.js",
+        "sap-wizard-recorder.js",
+        "steps.js",
+        "dept-data.js",
+        "dept-view.js",
+        "sap-wizard-theme.js",
+        "validation.js",
+        "rule-builder.js",
+        "sap-wizard-compare.js",
+        "sap-wizard-excel-check.js",
+        "gp-data.js",
+        "sap-wizard-gp.js",
+        "sap-wizard-edit.js",
+        "sap-wizard-vollstaendigkeit.js",
+        "sap-wizard-werkerweiterung.js",
+        "sap-wizard-werkvalidierung.js",
+        "sap-wizard-analytics.js",
+        "sap-wizard-palette.js",
+        "cache-utils.js",
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://workflows.example.com/*"
+      ],
+      "js": [
+        "sap-wizard-errors.js",
+        "sap-wizard-recorder.js",
+        "mdm-collector.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
